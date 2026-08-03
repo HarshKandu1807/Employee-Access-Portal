@@ -1,12 +1,14 @@
 ﻿Imports System.Web
 Imports System.Web.SessionState
 Imports System.Web.Script.Serialization
+Imports NLog
 
 Namespace Pages
 
     Public Class SearchEmployees
         Implements IHttpHandler
         Implements IRequiresSessionState
+        Private Shared ReadOnly logger As Logger = LogManager.GetCurrentClassLogger()
 
         Public Sub ProcessRequest(context As HttpContext) Implements IHttpHandler.ProcessRequest
 
@@ -19,7 +21,6 @@ Namespace Pages
             End If
 
             Try
-
                 Dim keyword As String = context.Request("keyword")
 
                 If keyword Is Nothing Then
@@ -69,10 +70,10 @@ Namespace Pages
                 context.Response.Write(serializer.Serialize(result))
 
             Catch ex As Exception
-
+                logger.Error(ex)
                 context.Response.StatusCode = 500
                 context.Response.ContentType = "text/plain"
-                context.Response.Write(ex.ToString())
+                context.Response.Write("Something Went Wrong")
 
             End Try
 

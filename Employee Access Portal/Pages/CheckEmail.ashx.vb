@@ -1,9 +1,11 @@
 ﻿Imports System.Web
+Imports NLog
 
 Namespace Pages
 
     Public Class CheckEmail
         Implements IHttpHandler
+        Private Shared ReadOnly logger As Logger = LogManager.GetCurrentClassLogger()
 
         Public Sub ProcessRequest(context As HttpContext) Implements IHttpHandler.ProcessRequest
 
@@ -23,9 +25,9 @@ Namespace Pages
                 context.Response.Write("{""exists"":" & exists.ToString().ToLower() & "}")
 
             Catch ex As Exception
-
+                logger.Error(ex)
                 context.Response.StatusCode = 500
-                context.Response.Write(ex.Message)
+                context.Response.Write("Something Went Wrong")
 
             End Try
 

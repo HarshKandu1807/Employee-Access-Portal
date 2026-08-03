@@ -47,6 +47,7 @@ Namespace Pages
 
             Session("UserID") = user.UserID
             Session("Username") = user.Username
+            Session("CSRFToken") = Guid.NewGuid().ToString()
 
             Response.Redirect("~/Pages/EmployeeList.aspx")
 

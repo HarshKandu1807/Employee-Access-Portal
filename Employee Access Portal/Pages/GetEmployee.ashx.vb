@@ -1,12 +1,19 @@
-﻿Imports System.Web
-Imports System.Web.Script.Serialization
+﻿Imports System.Web.Script.Serialization
 
 Namespace Pages
 
     Public Class GetEmployee
         Implements IHttpHandler
-
+        Implements IRequiresSessionState
         Public Sub ProcessRequest(context As HttpContext) Implements IHttpHandler.ProcessRequest
+
+            If context.Session("UserID") Is Nothing Then
+
+                context.Response.StatusCode = 401
+                context.Response.Write("Unauthorized")
+                Return
+
+            End If
 
             Dim id As Integer
 

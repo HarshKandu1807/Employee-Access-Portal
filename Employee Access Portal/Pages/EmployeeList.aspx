@@ -256,10 +256,12 @@
         var sortDirection = "DESC";
 
         var totalRecords = 0;
-        var emailRegex =
-            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        var csrfToken = '<%= Session("CSRFToken") %>';
 
         $(document).ready(function () {
+            var today = new Date().toISOString().split("T")[0];
+            $("#txtDateJoined").attr("max", today);
 
             loadEmployees("");
 
@@ -531,6 +533,8 @@
                 var url = employee.EmployeeID == 0
                     ? "SaveEmployee.ashx"
                     : "UpdateEmployee.ashx";
+                console.log(employee);
+                employee.csrfToken = csrfToken;
 
                 $.ajax({
                     url: url,
@@ -541,6 +545,10 @@
                         loadEmployees($("#txtSearch").val());
                     },
                     error: function (xhr) {
+                        if (xhr.status === 401) {
+                            window.location.href = "Login.aspx";
+                            return;
+                        }
                         $("#error").text(xhr.responseText).show();
                     }
                 });
@@ -582,7 +590,10 @@
                 },
 
                 error: function () {
-
+                    if (xhr.status === 401) {
+                        window.location.href = "Login.aspx";
+                        return;
+                    }
                     alert("Unable to load employee.");
 
                 }
@@ -696,7 +707,8 @@
                     url: "DeleteEmployee.ashx",
                     type: "POST",
                     data: {
-                        id: deleteEmployeeId
+                        id: deleteEmployeeId,
+                        csrfToken: csrfToken
                     },
 
                     success: function () {
@@ -708,7 +720,10 @@
                     },
 
                     error: function (xhr) {
-
+                        if (xhr.status === 401) {
+                            window.location.href = "Login.aspx";
+                            return;
+                        }
                         alert(xhr.responseText);
 
                     }

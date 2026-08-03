@@ -46,6 +46,9 @@
     <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="NLog, Version=6.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.6.1.4\lib\net46\NLog.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
@@ -152,6 +155,12 @@
     <Content Include="Pages\UpdateEmployee.ashx" />
     <Content Include="Pages\DeleteEmployee.ashx" />
     <Content Include="Pages\CheckEmail.ashx" />
+    <Content Include="NLog.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Include="NLog.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Scripts\jquery-3.4.1.intellisense.js" />
     <Content Include="Pages\EmployeeList.aspx" />
     <Content Include="Pages\Login.aspx" />
@@ -188,6 +197,7 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helpers\SecurityHelper.vb" />
     <Compile Include="Models\PagedEmployeeResult.vb" />
     <Compile Include="Pages\CheckEmail.ashx.vb">
       <DependentUpon>CheckEmail.ashx</DependentUpon>
@@ -298,6 +308,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Logs\" />
     <Folder Include="SQL\" />
   </ItemGroup>
   <PropertyGroup>

@@ -2,44 +2,6 @@
 
 Public Class EmployeeDAL
 
-    Public Function GetAllEmployees() As List(Of Employee)
-
-        Dim employees As New List(Of Employee)
-
-        Using con As SqlConnection = DatabaseHelper.GetConnection()
-
-            Dim cmd As New SqlCommand()
-
-            cmd.Connection = con
-
-            cmd.CommandText = "SELECT * FROM Employees ORDER BY EmployeeID DESC"
-
-            con.Open()
-
-            Dim reader As SqlDataReader = cmd.ExecuteReader()
-
-            While reader.Read()
-
-                Dim emp As New Employee()
-
-                emp.EmployeeID = Convert.ToInt32(reader("EmployeeID"))
-                emp.FullName = reader("FullName").ToString()
-                emp.Email = reader("Email").ToString()
-                emp.Department = reader("Department").ToString()
-                emp.JobTitle = reader("JobTitle").ToString()
-                emp.DateJoined = Convert.ToDateTime(reader("DateJoined"))
-                emp.CreatedDate = Convert.ToDateTime(reader("CreatedDate"))
-
-                employees.Add(emp)
-
-            End While
-
-        End Using
-
-        Return employees
-
-    End Function
-
     Public Function AddEmployee(emp As Employee) As Boolean
 
         Using con As SqlConnection = DatabaseHelper.GetConnection()
@@ -181,12 +143,7 @@ Public Class EmployeeDAL
 
     End Function
 
-    Public Function SearchEmployees(
-    keyword As String,
-    page As Integer,
-    pageSize As Integer,
-    sortColumn As String,
-    sortDirection As String) As PagedEmployeeResult
+    Public Function SearchEmployees(keyword As String, page As Integer, pageSize As Integer, sortColumn As String, sortDirection As String) As PagedEmployeeResult
 
         Dim result As New PagedEmployeeResult()
 

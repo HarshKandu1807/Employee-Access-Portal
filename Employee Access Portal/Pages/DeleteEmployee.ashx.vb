@@ -1,14 +1,24 @@
-﻿Imports System.Web
+﻿Imports NLog
 
 Namespace Pages
 
     Public Class DeleteEmployee
         Implements IHttpHandler
+        Implements IRequiresSessionState
+        Private Shared ReadOnly logger As Logger = LogManager.GetCurrentClassLogger()
 
         Public Sub ProcessRequest(context As HttpContext) Implements IHttpHandler.ProcessRequest
 
-            Try
+            If context.Session("UserID") Is Nothing Then
 
+                context.Response.StatusCode = 401
+                context.Response.Write("Unauthorized")
+                Return
+
+            End If
+
+            Try
+                SecurityHelper.ValidateCSRF(context)
                 Dim id As Integer
 
                 If Not Integer.TryParse(context.Request("id"), id) Then
@@ -27,9 +37,9 @@ Namespace Pages
                 context.Response.Write("Success")
 
             Catch ex As Exception
-
+                logger.Error(ex)
                 context.Response.StatusCode = 500
-                context.Response.Write(ex.Message)
+                context.Response.Write("Something Went Wrong")
 
             End Try
 
