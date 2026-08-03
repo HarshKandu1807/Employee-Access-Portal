@@ -220,4 +220,3 @@ Run the application.
 - Dashboard with Charts
 
 ASP.NET Web Forms | VB.NET | SQL Server | ADO.NET
-```
