@@ -144,39 +144,6 @@ Example:
 ```
 Logs/log-2026-08-03.txt
 ```
-
----
-
-## Project Structure
-
-```
-Employee Access Portal
-│
-├── App_Code
-│   ├── DAL
-│   ├── Models
-│
-├── Pages
-│   ├── Login.aspx
-│   ├── EmployeeList.aspx
-│   ├── Logout.aspx
-│
-├── Handlers
-│   ├── SearchEmployees.ashx
-│   ├── SaveEmployee.ashx
-│   ├── UpdateEmployee.ashx
-│   ├── DeleteEmployee.ashx
-│   ├── GetEmployee.ashx
-│
-├── Logs
-│
-├── NLog.config
-│
-└── Web.config
-```
-
----
-
 ## Database
 
 SQL Server Database
@@ -252,30 +219,5 @@ Run the application.
 - Entity Framework Migration
 - Dashboard with Charts
 
----
-
-## Screenshots
-
-You can add screenshots here.
-
-Example:
-
-```
-Login Page
-
-Employee List
-
-Add Employee
-
-Edit Employee
-```
-
----
-
-## Author
-
-**Harsh Kandu**
-
-```
 ASP.NET Web Forms | VB.NET | SQL Server | ADO.NET
 ```
