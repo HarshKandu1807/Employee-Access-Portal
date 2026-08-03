@@ -45,6 +45,7 @@ The application provides secure login and complete employee management with sear
   - Full Name
   - Email
   - Department
+  - Job Title
 - Debounce implemented to reduce unnecessary API calls
 
 ---
